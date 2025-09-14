@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HCI — Overview </title>
+  <style>
+    :root{
+      --bg:#0A1128; /* dark navy */
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#FFD700; /* gold */
+      --footer-bg:#111827; /* darker footer contrast */
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#f1f5f9}
+    .wrap{max-width:1100px;margin:32px auto;padding:16px}
+    header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .logo{width:56px;height:56px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#0A1128;font-weight:700}
+    h1{font-size:20px;margin:0;color:var(--accent)}
+    p.lead{margin:4px 0 0;color:#f1f5f9;font-size:14px}
+
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,0.2);min-height:150px;display:flex;flex-direction:column;gap:12px;color:#0A1128;justify-content:space-between;transition:transform .18s ease,box-shadow .18s ease}
+    .card:hover{transform:translateY(-6px)}
+    .card .title{display:flex;align-items:center;gap:10px}
+    .icon{width:44px;height:44px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#0A1128;font-weight:bold}
+    .card h2{font-size:16px;margin:0;color:#0A1128}
+    .card p{margin:0;color:#223244;line-height:1.45}
+    .muted{color:var(--muted);font-size:13px}
+    .learn-btn{margin-top:auto;align-self:flex-start;background:var(--accent);color:#0A1128;font-weight:600;padding:8px 14px;border:none;border-radius:8px;cursor:pointer;text-decoration:none;font-size:14px}
+    .learn-btn:hover{opacity:0.9}
+
+    /* collapse content */
+    .content {
+      max-height: 80px; /* show only preview */
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+    .content.expanded {
+      max-height: 1000px; /* expand when clicked */
+    }
+
+    /* small screens */
+    @media (max-width:720px){
+      .grid{grid-template-columns:1fr}
+      .wrap{margin:12px}
+      h1{font-size:18px}
+    }
+
+    /* suggestion form */
+    .suggestion{background:#1E293B;padding:20px;border-radius:12px;margin-top:24px}
+    .suggestion h2{color:var(--accent);margin-top:0;font-size:18px}
+    .form-group{margin-bottom:12px;display:flex;flex-direction:column}
+    label{margin-bottom:6px;font-size:14px;color:#f1f5f9}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid #334155;background:#f9fafb;color:#0A1128;font-size:14px}
+    textarea{resize:vertical;min-height:80px}
+    button{background:var(--accent);color:#0A1128;font-weight:600;padding:10px 16px;border:none;border-radius:8px;cursor:pointer}
+    button:hover{opacity:0.9}
+
+    /* footer */
+    footer{margin-top:18px;padding:20px;border-top:1px solid #334155;color:#f1f5f9;font-size:13px;text-align:center;background:var(--footer-bg);border-radius:12px}
+    footer nav{margin-top:8px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+    footer a{color:var(--accent);text-decoration:none;font-weight:500}
+    footer a:hover{text-decoration:underline}
+
+    /* utility */
+    .bullet-list{margin:0;padding-left:18px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{background:#FFD700;padding:6px 10px;border-radius:999px;font-size:13px;color:#0A1128;font-weight:500}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">HCI</div>
+      <div>
+        <h1>Human–Computer Interaction — Quick Guide</h1>
+        <p class="lead">Short, mobile-first overview. Each topic is separated into its own card for clarity.</p>
+      </div>
+    </header>
+
+    <main class="grid" role="main">
+      <!-- Card 1: What is HCI -->
+      <article class="card" id="what" aria-labelledby="hci-what">
+        <div class="title">
+          <div class="icon" aria-hidden="true">📱</div>
+          <h2 id="hci-what">1. What is HCI?</h2>
+        </div>
+        <div class="content">
+          <p>
+            Human–Computer Interaction (HCI) is the study and practice of designing interactive computing systems for human use and understanding the ways people interact with technology. It blends computer science, design, psychology, and social sciences to create usable, effective and enjoyable interfaces.
+          </p>
+          <p class="muted">Key aspects: usability, accessibility, user experience (UX), and interaction design.</p>
+        </div>
+        <a href="#" class="learn-btn">Learn More</a>
+      </article>
+
+      <!-- Card 2: Relation to ergonomics and human factors -->
+      <article class="card" id="ergonomics" aria-labelledby="hci-ergonomics">
+        <div class="title">
+          <div class="icon" aria-hidden="true">🧭</div>
+          <h2 id="hci-ergonomics">2. Relation to ergonomics & human factors</h2>
+        </div>
+        <div class="content">
+          <p>
+            HCI and ergonomics/human factors overlap strongly. Ergonomics focuses on creating systems and workplaces that match human physical and cognitive capabilities to reduce errors, fatigue, and discomfort. HCI applies these principles to digital interfaces — considering physical layout, cognitive load, and safe, efficient workflows.
+          </p>
+          <ul class="bullet-list muted">
+            <li>Ergonomics: physical fit, biomechanics, environmental factors.</li>
+            <li>Human factors: cognitive models, mental workload, error prevention.</li>
+            <li>HCI: applies both to interaction design, accessibility, and interface evaluation.</li>
+          </ul>
+        </div>
+        <a href="#" class="learn-btn">Learn More</a>
+      </article>
+
+      <!-- Card 3: Problems and challenges -->
+      <article class="card" id="problems" aria-labelledby="hci-problems">
+        <div class="title">
+          <div class="icon" aria-hidden="true">⚠️</div>
+          <h2 id="hci-problems">3. Problems & challenges</h2>
+        </div>
+        <div class="content">
+          <p>
+            HCI faces technical, social, and ethical challenges. Designers must balance innovation with usability and inclusivity while managing complex system constraints and evolving user expectations.
+          </p>
+          <ul class="bullet-list">
+            <li>Rapid tech change: new devices, contexts, and interaction patterns.</li>
+            <li>Diversity of users: designing for different abilities, cultures, ages.</li>
+            <li>Privacy & ethics: data collection, persuasive design, dark patterns.</li>
+            <li>Complex systems: integrating AI, voice, AR/VR, and multi-device continuity.</li>
+            <li>Evaluation difficulties: realistic testing, ecological validity, and measuring subjective experience.</li>
+          </ul>
+        </div>
+        <a href="#" class="learn-btn">Learn More</a>
+      </article>
+
+      <!-- Card 4: Recurrent HCI themes -->
+      <article class="card" id="themes" aria-labelledby="hci-themes">
+        <div class="title">
+          <div class="icon" aria-hidden="true">🔁</div>
+          <h2 id="hci-themes">4. Recurrent HCI themes</h2>
+        </div>
+        <div class="content">
+          <p>
+            Over time, several themes keep reappearing in HCI research and practice. These guide how we think about and evaluate interactive systems.
+          </p>
+          <div class="chips" aria-hidden="false">
+            <div class="chip">Usability</div>
+            <div class="chip">Accessibility</div>
+            <div class="chip">User-centered design</div>
+            <div class="chip">Context-aware computing</div>
+            <div class="chip">Privacy & ethics</div>
+            <div class="chip">Multimodal interaction</div>
+            <div class="chip">Evaluation & metrics</div>
+          </div>
+          <p class="muted" style="margin-top:8px">Tip: Use user research (interviews, observations, and testing) to ground design decisions in real needs.</p>
+        </div>
+        <a href="#" class="learn-btn">Learn More</a>
+      </article>
+    </main>
+
+    <!-- Suggestion Section -->
+    <section class="suggestion" id="suggestion">
+      <h2>Suggestions</h2>
+      <form>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Write your suggestion..." required></textarea>
+        </div>
+        <button type="submit">Send Suggestion</button>
+      </form>
+    </section>
+
+    <footer>
+      <p><strong>Contact Us:</strong> For inquiries, email us at <a href="mailto:contact@example.com">reguindinkhiannatasha@gmail.com</a></p>
+      <nav>
+        <a href="#what">What is HCI</a>
+        <a href="#ergonomics">Ergonomics & Human Factors</a>
+        <a href="#problems">Problems & Challenges</a>
+        <a href="#themes">Recurrent Themes</a>
+      </nav>
+      <p>Reguindin | 2025</p>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".learn-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.preventDefault();
+          const card = btn.closest(".card");
+          const content = card.querySelector(".content");
+          content.classList.toggle("expanded");
+          btn.textContent = content.classList.contains("expanded") 
+            ? "Show Less" 
+            : "Learn More";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
+
